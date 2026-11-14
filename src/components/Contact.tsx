@@ -1,12 +1,18 @@
 import { photos } from '../data/photos'
+import { useSyncExternalStore } from 'react'
 import { profile } from '../data/profile'
 import { GitHubIcon, LinkedInIcon, MailIcon } from './Icons'
 import { PhotoBackdrop, PhotoCaption } from './Photo'
 import { ExternalLink, Section } from './Section'
 
-const year = new Date().getFullYear()
+// Hydrates with the build year (matching the prerendered HTML), then shows the
+// current year, so the copyright never goes stale between deploys.
+const noSubscribe = () => () => {}
+const currentYear = () => new Date().getFullYear()
+const buildYear = () => __BUILD_YEAR__
 
 export function Contact() {
+  const year = useSyncExternalStore(noSubscribe, currentYear, buildYear)
   return (
     <>
       <Section id="contact" eyebrow="Contact" title="Let’s talk">

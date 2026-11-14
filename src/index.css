@@ -2,11 +2,14 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/jetbrains-mono';
+@import './font-fallbacks.css';
 
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Fraunces Variable', Georgia, serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  /* Each "fallback" face is a local font resized to the web font's metrics
+     (src/font-fallbacks.css), so nothing shifts when the web fonts swap in. */
+  --font-sans: 'Inter Variable', 'Inter Variable fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', 'Fraunces Variable fallback', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono Variable fallback', ui-monospace, monospace;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);

@@ -2,14 +2,14 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
-import { HEADSHOT_SIZES } from './src/data/headshot.ts'
+import { BACKDROP_SIZES, HEADSHOT_SIZES } from './src/data/image-sizes.ts'
 
 // The hero photo (the Largest Contentful Paint) and the headshot are rendered
 // by React, so the browser only finds them after the JS runs. Preloading the
 // hashed build files from index.html starts the downloads with the first HTML
 // bytes. Each entry is a file-name prefix and the `sizes` its <img> uses.
 const preloads = [
-  { prefix: 'alpine-lake-driftwood', sizes: '100vw' },
+  { prefix: 'alpine-lake-driftwood', sizes: BACKDROP_SIZES },
   { prefix: 'headshot', sizes: HEADSHOT_SIZES },
 ]
 
@@ -47,6 +47,9 @@ function preloadHeroImages(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), preloadHeroImages()],
+  // Same value in the client and SSR builds, so the prerendered footer year
+  // always matches what hydration expects.
+  define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
   test: {
     include: ['src/**/*.test.{ts,tsx}'],
     environment: 'jsdom',

@@ -31,9 +31,9 @@ for (const [file, name] of [
 await mkdir(out('src/assets/photos'), { recursive: true })
 // Backdrops sit under a veil (see .photo-backdrop), so they take heavier compression.
 for (const [name, widths, quality] of [
-  ['alpine-lake-driftwood', [960, 1600, 2400], 55],
+  ['alpine-lake-driftwood', [640, 960, 1600, 2400], 55],
   ['mt-rainier-clouds', [960, 1600, 2400], 72],
-  ['valley-mist-dusk', [960, 1600, 2400], 55],
+  ['valley-mist-dusk', [640, 960, 1600, 2400], 55],
   ['thanah-hiking', [400, 640, 800], 66],
 ]) {
   for (const width of widths) {

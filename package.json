@@ -9,12 +9,13 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "oxlint",
     "test": "vitest run",
     "test:watch": "vitest",
     "images": "node scripts/optimize-images.mjs",
+    "fonts": "node scripts/font-fallbacks.mjs",
     "predeploy": "npm test && npm run build",
     "deploy": "gh-pages -d dist --dotfiles"
   },
@@ -33,6 +34,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
+    "fontaine": "^1.0.3",
     "gh-pages": "^6.3.0",
     "jsdom": "^29.1.1",
     "oxlint": "^1.81.0",

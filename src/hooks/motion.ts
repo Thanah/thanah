@@ -11,7 +11,14 @@ function canObserve() {
   return typeof IntersectionObserver !== 'undefined'
 }
 
-/** Fades in every [data-reveal] element the first time it scrolls into view. */
+// The page arrives prerendered, so anything on screen at load has already been
+// painted. Animating it again would hide it or reset it after the fact; only
+// content further down the page gets the scroll-in effects.
+function onScreenAtLoad(el: Element) {
+  return el.getBoundingClientRect().top < window.innerHeight
+}
+
+/** Fades in every [data-reveal] element below the fold the first time it scrolls into view. */
 export function useScrollReveal() {
   useEffect(() => {
     if (!canObserve() || prefersReducedMotion()) return
@@ -26,7 +33,10 @@ export function useScrollReveal() {
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.1 },
     )
-    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el))
+    for (const el of document.querySelectorAll('[data-reveal]')) {
+      if (onScreenAtLoad(el)) el.classList.add('is-visible')
+      else observer.observe(el)
+    }
     root.classList.add('reveal-ready')
     return () => {
       observer.disconnect()
@@ -60,14 +70,14 @@ export function useTilt<T extends HTMLElement>(ref: RefObject<T | null>, maxDegr
   }, [ref, maxDegrees])
 }
 
-/** Counts from 0 up to `target` once the element is on screen. */
+/** Counts from 0 up to `target` once the element scrolls on screen (if it starts below the fold). */
 export function useCountUp<T extends HTMLElement>(target: number, durationMs = 1600) {
   const ref = useRef<T>(null)
   const [value, setValue] = useState(target)
 
   useLayoutEffect(() => {
     const el = ref.current
-    if (!el || !canObserve() || prefersReducedMotion()) return
+    if (!el || !canObserve() || prefersReducedMotion() || onScreenAtLoad(el)) return
     setValue(0)
     let frame = 0
     const observer = new IntersectionObserver(

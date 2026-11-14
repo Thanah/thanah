@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { BACKDROP_SIZES } from '../data/image-sizes'
 import { caption, type Photo } from '../data/photos'
 
 type ImgProps = { photo: Photo; sizes: string; className?: string; priority?: boolean }
@@ -38,7 +39,7 @@ export function PhotoBackdrop({ photo, priority = false, strong = false }: { pho
       <img
         src={photo.src}
         srcSet={photo.srcSet}
-        sizes="100vw"
+        sizes={BACKDROP_SIZES}
         alt=""
         loading={priority ? undefined : 'lazy'}
         decoding="async"
