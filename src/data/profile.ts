@@ -26,7 +26,7 @@ export const profile = {
   headline:
     'I build and test federal software at Deloitte. Off the clock I photograph people and mountains, and write the software that runs my studio.',
   about: [
-    'I’m a software engineer in Deloitte’s Government & Public Services practice in Orlando, building and supporting a DHS fleet management system that covers more than 100,000 vehicles and drivers. I develop features across major releases, write the Oracle SQL behind its reports and data feeds, and trace production issues to their root cause.',
+    'I’m a software engineer in Deloitte’s Government & Public Services practice in Orlando, building and supporting a DHS fleet management system that about 23,000 people use to run more than 20,000 vehicles. I develop features across major releases, write the Oracle SQL behind its reports and data feeds, and trace production issues to their root cause. In 2026 I closed 111 tickets, the third most on a team of fifteen.',
     'Test automation is where I started, and it still shapes how I work: I like proving software does what it claims. A Java-based Katalon regression suite I built cut each regression run from about three hours to thirty minutes, and JMeter load tests I designed let the team downsize its servers and halve their cost. Today I also lead technical meetings with client stakeholders and train new engineers on our automation stack.',
   ],
   offTheClock: {
@@ -59,10 +59,10 @@ export const profile = {
 }
 
 export const stats: { value: number; suffix: string; label: string }[] = [
-  { value: 100, suffix: 'K+', label: 'vehicles and drivers on the system I build and support' },
+  { value: 23, suffix: 'K', label: 'people use the DHS fleet platform I build, across 20,000+ vehicles' },
   { value: 83, suffix: '%', label: 'faster regression runs: ~3 hours down to ~30 minutes' },
   { value: 50, suffix: '%', label: 'lower server costs after load testing enabled downsizing' },
-  { value: 50, suffix: '+', label: 'production issues resolved in 2026' },
+  { value: 111, suffix: '', label: 'tickets closed in 2026, third most on a team of 15' },
 ]
 
 export type Position = { title: string; start: string; end: string; highlights: string[] }
@@ -85,7 +85,12 @@ export const experience: Job[] = [
         start: 'Jun 2026',
         end: 'Present',
         highlights: [
-          'Develop features across major releases of a DHS fleet management web and mobile platform (Chevin Fleetwave, Oracle SQL) serving 100,000+ vehicles and drivers, including role-based user management, office hierarchies, and certification and fuel-card workflows.',
+          'Develop features across major releases of a DHS fleet management web and mobile platform (Chevin Fleetwave, Oracle SQL) used by about 23,000 people to manage 20,000+ vehicles, including role-based user management, office hierarchies, and certification and fuel-card workflows.',
+          'Closed 111 tickets and 153 story points in 2026, third most of 15 engineers, across a year of 15 releases and 80 enhancements.',
+          'Core developer on the vehicle utilization assessment module that moved the agency’s annual review out of spreadsheets: notifications, status-based edit permissions and leadership KPIs. It saved an estimated 3,100 staff hours and cut each vehicle survey from 10 minutes to 3.',
+          'Owned the home-to-work certification workflow: approval and rejection routing, automatic expiry when an employee’s eligibility changes, notifications and data repairs.',
+          'Built many of the 41 federal fleet-reporting fields that brought data from four separate systems into the app, several populated straight from the agency’s asset-management system.',
+          'Built the property management unit’s first Power BI dashboard, a proof of concept that turns a manual Excel-and-email monthly fleet-card scorecard (Citi and WEX data) into automated, scheduled reporting.',
           'Automated workflow routing by record status and approver, email reminders and scheduled report generation, with conditional screen logic in JavaScript.',
           'Built 10+ reports from scratch, including executive overviews for senior agency leadership, replacing manually pulled spreadsheets with custom Oracle SQL covering office compliance, app adoption and vehicle utilization.',
           'Resolved 50+ production issues in 2026 across the application and its inbound data feeds from federal financial, asset-management and fuel-card systems, tracing root causes with Oracle SQL.',
@@ -100,7 +105,7 @@ export const experience: Job[] = [
         highlights: [
           'Built a Java-based Katalon regression suite covering 35+ test cases and workflows, cutting regression testing from ~3 hours to ~30 minutes per run (83% faster).',
           'Designed JMeter load tests simulating typical usage to benchmark performance and find system limits, enabling server downsizing that cut server costs by 50%.',
-          'Supported the migration of all office hierarchy data from the legacy system to Steward Codes, a standardized numeric scheme aligned with fuel-card transaction data.',
+          'Supported the migration of all office hierarchy data to Steward Codes, standardized codes aligned with the agency’s HR and financial cost centers and fuel-card data, making about 380,000 records consistent.',
           'Configured Oracle tables and views for new application modules, and ran bulk and targeted data updates for major releases and help desk tickets.',
         ],
       },
@@ -171,7 +176,7 @@ export const projects: Project[] = [
     summary:
       'A private life hub that replaced my Notion setup: tasks and routines, fitness, health, food, finances and career in one installable app, shared with my partner.',
     highlights: [
-      'Postgres row-level security scopes every row to its owner or a shared space, verified by 32 automated policy checks.',
+      'Postgres row-level security scopes every row to its owner or a shared space, verified by 73 automated security checks.',
       'Daily bank sync reconciles pending, posted and hand-entered transactions so each purchase stays one row, and categories learn from each correction.',
       'Logins vault encrypted in the browser (PBKDF2 + AES-256-GCM); the server only ever stores ciphertext.',
       'Installable PWA with push reminders, scheduled cron jobs, and iPhone Shortcuts that sync Apple Health and Apple Pay data.',
@@ -189,7 +194,7 @@ export const projects: Project[] = [
       decisions: [
         {
           title: 'Why the database enforces sharing, not the app',
-          body: 'Everything belongs to whoever created it, and anything placed in a shared space is visible to its members. I wrote that rule once, as Postgres row-level security policies, instead of repeating it in every query. A script applies all the migrations to an in-memory Postgres and runs 32 checks that try to read and write across accounts, so a policy mistake fails before it ships.',
+          body: 'Everything belongs to whoever created it, and anything placed in a shared space is visible to its members. I wrote that rule once, as Postgres row-level security policies, instead of repeating it in every query. A script applies all the migrations to an in-memory Postgres and runs 73 checks that try to read and write across accounts, so a policy mistake fails before it ships.',
         },
         {
           title: 'Keeping one purchase as one transaction',
@@ -223,7 +228,7 @@ export const projects: Project[] = [
 export const skills: { group: string; items: string[] }[] = [
   { group: 'Testing', items: ['Katalon Studio', 'Selenium', 'JMeter', 'Regression testing', 'Load testing', 'Test framework design'] },
   { group: 'Languages', items: ['Java', 'Python', 'SQL (Oracle)', 'JavaScript', 'TypeScript', 'C/C++'] },
-  { group: 'Integration & Data', items: ['Chevin Fleetwave (COTS)', 'Oracle SQL', 'Data feed validation', 'Power Query'] },
+  { group: 'Integration & Data', items: ['Chevin Fleetwave (COTS)', 'Oracle SQL', 'Data feed validation', 'Power BI', 'Power Query'] },
   { group: 'Cloud & Tools', items: ['AWS', 'Azure', 'Linux', 'Docker', 'Git', 'CI/CD', 'JIRA', 'Agile / Scrum'] },
   { group: 'Web', items: ['React', 'Node.js', 'Express', 'Firebase', 'Cloudflare Workers'] },
 ]
